@@ -31,6 +31,7 @@ const I18N = {
     prev: 'قبلی', next: 'بعدی', closeTour: 'پایان گشت', tourTitle: 'شش صحنه دربارهٔ هم‌ریختی', tourDesc: 'هر صحنه یک هم‌ریختی آماده را روی صفحه می‌آورد و نکته‌اش را توضیح می‌دهد.', sceneOf: (a, b) => `${a} از ${b}`,
     chTitle: 'این دو جدول یک گروه‌اند؟', chDesc: 'نام عضوها پنهان و ترتیب‌شان درهم است. تصمیم بگیرید آیا این دو، جدول کیلی دو گروه یکریخت‌اند یا نه؛ سپس برای ادعایتان دلیل بیاورید.',
     level: 'مرتبه', newRound: 'دور تازه', daily: 'چالش امروز', score: n => `امتیاز: ${n}`, streak: n => `پیاپی: ${n}`,
+    chHint: 'راهنمایی', chHintText: 'تعداد عضوها بر حسب مرتبه. یکریختی مرتبهٔ عضوها را حفظ می‌کند؛ اگر این دو سطر فرق کنند گروه‌ها یکریخت نیستند (ولی برابری‌شان به‌تنهایی کافی نیست).',
     chAsk: 'این دو گروه یکریخت‌اند؟', chYes: 'یکریخت‌اند', chNo: 'یکریخت نیستند',
     chRight: 'درست!', chWrong: 'نادرست.', chWere: (a, b) => `جدول چپ ${a} و جدول راست ${b} بود.`,
     chProveIso: gens => `حالا ثابت کنید: تصویر مولدهای جدول چپ (${gens}) را طوری انتخاب کنید که یک یکریختی ساخته شود.`,
@@ -82,6 +83,7 @@ const I18N = {
     prev: 'Previous', next: 'Next', closeTour: 'End tour', tourTitle: 'Six scenes about homomorphisms', tourDesc: 'Each scene loads a ready-made homomorphism and explains its point.', sceneOf: (a, b) => `${a} of ${b}`,
     chTitle: 'Are these two tables the same group?', chDesc: 'Element names are hidden and the order is shuffled. Decide whether these are Cayley tables of isomorphic groups, then back up your claim.',
     level: 'Order', newRound: 'New round', daily: "Today's challenge", score: n => `Score: ${n}`, streak: n => `Streak: ${n}`,
+    chHint: 'Hint', chHintText: 'Number of elements of each order. Isomorphisms preserve element orders, so if the rows differ the groups are not isomorphic (equal rows alone are not a proof).',
     chAsk: 'Are these two groups isomorphic?', chYes: 'Isomorphic', chNo: 'Not isomorphic',
     chRight: 'Correct!', chWrong: 'Not quite.', chWere: (a, b) => `The left table was ${a}, the right one ${b}.`,
     chProveIso: gens => `Now prove it: choose images for the generators of the left table (${gens}) so that you get an isomorphism.`,
@@ -191,6 +193,7 @@ function evaluate() {
 }
 const fibreHue = h => spreadHue(B.info.image.indexOf(h), B.info.image.length);
 
+const cosetName = h => { const rep = B.info.fibres.get(h)[0]; return h === 0 ? 'ker φ' : B.G.additive ? `${B.G.names[rep]} + K` : `${B.G.names[rep]}K`; };
 function gChip(i) {
   const { G, H } = B, gi = G.gens.indexOf(i), isGen = gi !== -1 && i !== 0;
   const cls = ['el']; let style = '', to = '';
@@ -206,8 +209,7 @@ function renderG() {
   const before = new Map([...box.querySelectorAll('[data-i]')].map(n => [n.dataset.i, n.getBoundingClientRect()]));
   if (B.collapsed && B.info) {
     box.innerHTML = B.info.image.map(h => {
-      const members = B.info.fibres.get(h), rep = members[0];
-      const name = h === 0 ? 'ker φ' : G.additive ? `${G.names[rep]} + K` : `${G.names[rep]}K`;
+      const members = B.info.fibres.get(h), name = cosetName(h);
       return `<div class="coset" style="--h:${fibreHue(h)}"><div class="stack">${members.map(gChip).join('')}</div><div class="cap"><b>${esc(name)}</b> ↦ ${esc(H.names[h])}</div></div>`;
     }).join('');
   } else box.innerHTML = G.names.map((_, i) => gChip(i)).join('');
@@ -223,8 +225,9 @@ function renderH() {
   $('#h-chips').innerHTML = H.names.map((nm, h) => {
     const cls = ['el']; let style = '';
     if (picking) { cls.push('target'); if (og % H.order[h] === 0) cls.push('fit'); }
-    if (img) { if (img.has(h)) { cls.push('col'); style = `--h:${fibreHue(h)}`; } else cls.push('dim'); }
-    return `<button type="button" class="${cls.join(' ')}" style="${style}" data-h="${h}" ${picking ? '' : 'disabled'}><span>${esc(nm)}</span></button>`;
+    let from = '';
+    if (img) { if (img.has(h)) { cls.push('col'); style = `--h:${fibreHue(h)}`; if (B.collapsed) { cls.push('landed'); from = cosetName(h); } } else cls.push('dim'); }
+    return `<button type="button" class="${cls.join(' ')}" style="${style}" data-h="${h}" ${picking ? '' : 'disabled'}><span>${esc(nm)}</span>${from ? `<span class="from">${esc(from)}</span>` : ''}</button>`;
   }).join('');
 }
 function setList(G, S) { return S.length <= 8 ? `{${S.map(x => G.names[x]).join(', ')}}` : `{…}`; }
@@ -288,7 +291,7 @@ function writeHash() { history.replaceState(null, '', `${location.pathname}#g=${
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1)), g = p.get('g'), h = p.get('h');
   if (!VISIBLE.includes(g) || !VISIBLE.includes(h)) return false;
-  const G = E.lib(g), H = E.lib(h), f = (p.get('f') || '').split(',').map(Number);
+  const G = E.lib(g), H = E.lib(h), raw = p.get('f') || '', f = /^\d+(,\d+)*$/.test(raw) ? raw.split(',').map(Number) : [];
   const ok = f.length === G.gens.length && f.every(x => Number.isInteger(x) && x >= 0 && x < H.n);
   setGroups(g, h, ok ? f : null); return true;
 }
@@ -339,9 +342,11 @@ function renderChallenge() {
   const inv = C.match ? (() => { const m = []; C.match.forEach((y, x) => { m[y] = x; }); return m; })() : null;
   paintCayley($('#ch-b'), C.B, C.pb, lb, x => (inv ? { h: spreadHue(posA(inv[x]), C.A.n), col: true } : { h: spreadHue(posB(x), C.B.n) + 20, col: true }), null, '∗');
   $('#ch-score').textContent = T('score')(num(score.points)); $('#ch-streak').textContent = T('streak')(num(score.streak));
+  const orderTable = () => { const oa = E.invariants(C.A).orderCounts, ob = E.invariants(C.B).orderCounts, ks = [...new Set([...Object.keys(oa), ...Object.keys(ob)])].map(Number).sort((x, y) => x - y);
+    return `<p class="small muted">${T('chHintText')}</p><table class="inv-table"><tr><th>${T('order')}</th>${ks.map(k => `<th>${num(k)}</th>`).join('')}</tr><tr><td>${T('left')}</td>${ks.map(k => `<td>${num(oa[k] || 0)}</td>`).join('')}</tr><tr><td>${T('right')}</td>${ks.map(k => `<td>${num(ob[k] || 0)}</td>`).join('')}</tr></table>`; };
   const panel = $('#ch-panel'), were = T('chWere')(ltr(C.A.label), ltr(C.B.label));
   const nextBtn = `<div class="row center"><button class="btn accent" data-act="next" type="button">${T('nextRound')}</button></div>`;
-  if (C.stage === 'ask') { panel.innerHTML = `<p class="big-q">${T('chAsk')}</p><div class="row center"><button class="btn accent" data-act="yes" type="button">${T('chYes')}</button><button class="btn" data-act="no" type="button">${T('chNo')}</button></div>`; return; }
+  if (C.stage === 'ask') { panel.innerHTML = `<p class="big-q">${T('chAsk')}</p><div class="row center"><button class="btn accent" data-act="yes" type="button">${T('chYes')}</button><button class="btn" data-act="no" type="button">${T('chNo')}</button><button class="btn ghost" data-act="hint" type="button">${T('chHint')}</button></div>${C.hint ? orderTable() : ''}`; return; }
   const head = `<p class="big-q ${C.right ? 'res-ok' : 'res-bad'}">${C.right ? T('chRight') : T('chWrong')} <span style="font-weight:400;color:var(--ink)">${were}</span></p>`;
   const invRows = () => { const va = E.invariants(C.A), vb = E.invariants(C.B), yn = v => (v ? T('yes') : T('no'));
     const rows = [[T('invAbelian'), yn(va.abelian), yn(vb.abelian)], [T('invInvol'), num(va.involutions), num(vb.involutions)], [T('invMax'), num(va.maxOrder), num(vb.maxOrder)], [T('invCenter'), num(va.center), num(vb.center)]];
@@ -362,6 +367,7 @@ function saveScore() { store.set('morphism.score', JSON.stringify(score)); }
 function challengeAct(btn) {
   const act = btn.dataset.act;
   if (act === 'next') return newRound();
+  if (act === 'hint') { C.hint = true; return renderChallenge(); }
   if (act === 'yes' || act === 'no') {
     C.right = (act === 'yes') === C.iso;
     if (C.right) { score.points++; score.streak++; chime(); C.stage = C.iso ? 'proveIso' : 'proveNo'; }
@@ -412,7 +418,7 @@ function init() {
   $('#sel-h').addEventListener('change', () => { scene = -1; renderNarr(); setGroups($('#sel-g').value, $('#sel-h').value); writeHash(); });
   $('#g-chips').addEventListener('click', e => { const b = e.target.closest('.el.gen'); if (!b) return; B.sel = B.G.gens.indexOf(+b.dataset.i); B.collapsed = false; renderBuild(); beep(440, 0, 0.06); });
   $('#h-chips').addEventListener('click', e => { const b = e.target.closest('.el'); if (b && !b.disabled) assign(+b.dataset.h); });
-  $('#btn-collapse').addEventListener('click', () => { B.collapsed = !B.collapsed; renderG(); renderVerdict(); if (B.collapsed) { $('#theorem').classList.remove('pop'); void $('#theorem').offsetWidth; $('#theorem').classList.add('pop'); chime(); } });
+  $('#btn-collapse').addEventListener('click', () => { B.collapsed = !B.collapsed; renderG(); renderH(); renderVerdict(); if (B.collapsed) { $('#theorem').classList.remove('pop'); void $('#theorem').offsetWidth; $('#theorem').classList.add('pop'); chime(); } });
   $('#btn-clear').addEventListener('click', () => { setGroups(B.G.id, B.H.id); writeHash(); });
   $('#btn-random').addEventListener('click', () => { const nontrivial = B.homs.filter(h => h.map.some(x => x !== 0)), pool = nontrivial.length ? nontrivial : B.homs; loadHom(pool[Math.floor(Math.random() * pool.length)].imgs); });
   $('#btn-share').addEventListener('click', () => { writeHash(); const done = () => { $('#guide').textContent = T('copied'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, () => { $('#guide').textContent = location.href; }); else $('#guide').textContent = location.href; });
