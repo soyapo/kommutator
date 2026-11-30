@@ -26,6 +26,29 @@ game and the written solution of the course's final puzzle.
 
 ![Screenshot of the game: the final puzzle, with the board, the arrow controls and the puzzle list](assets/screenshot.jpg)
 
+## Morphism Lab · ریخت
+
+**Open it: <https://soyapo.github.io/kommutator/morphism/>**
+
+A sequel for the next chapter of the course: homomorphisms and the First
+Isomorphism Theorem. Pick two small groups, send the generators of G to
+elements of H, and the lab extends the map, tests φ(ab) = φ(a)φ(b) on every
+pair, and either shows a concrete counterexample or lights up the kernel, its
+cosets and the image. "Collapse" merges each coset into one element of
+G/ker φ, and the Cayley table re-sorts into blocks that form the quotient's
+table.
+
+- 23 groups of order ≤ 24 (Zₙ, products, V₄, Dₙ, S₃, Q₈, A₄, S₄), all generated
+  from their group law; no table is typed by hand.
+- A list of every homomorphism G → H, a guided tour of six classic examples,
+  and a "same or different?" game on anonymous Cayley tables where you prove
+  your answer with an isomorphism or a separating invariant.
+- `node game/morphism/engine.test.js` runs 175 checks: group axioms,
+  |Hom(Zₘ,Zₙ)| = gcd(m,n), |Aut(Q₈)| = 24, and kernel-normal / fibres = cosets /
+  |ker|·|im| = |G| on every homomorphism between eleven sample groups.
+
+![Morphism Lab: the map Z12 → Z4 with the cosets of its kernel coloured](assets/morphism.jpg)
+
 ## Features
 
 - Animated row and column rotations with wrap-around; tap the arrows or **swipe
@@ -78,7 +101,8 @@ kommutator/
 │   ├── index.html
 │   ├── style.css
 │   ├── app.js            engine, solver, puzzles, i18n, UI
-│   └── README.md         technical notes for the site
+│   ├── README.md         technical notes for the site
+│   └── morphism/         Morphism Lab (engine.js, engine.test.js, app.js, …)
 ├── solution/             written solution of the final puzzle (Persian)
 │   ├── solution.pdf      the deliverable
 │   ├── solution.template.html

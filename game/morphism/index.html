@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ریخت — آزمایشگاه هم‌ریختی</title>
+<meta name="description" content="آزمایشگاه هم‌ریختی: میان دو گروه کوچک هم‌ریختی بسازید و هسته، تصویر و قضیهٔ اول یکریختی را روی صفحه ببینید.">
+<meta name="theme-color" content="#070b1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b1a'/%3E%3Ccircle cx='18' cy='20' r='6' fill='%2389b4ff'/%3E%3Ccircle cx='18' cy='44' r='6' fill='%2389b4ff'/%3E%3Ccircle cx='48' cy='32' r='7' fill='%23ff7ad9'/%3E%3Cpath d='M24 21l17 9M24 43l17-9' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="44" height="44"><rect width="64" height="64" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.14)"/><path d="M24 21l17 9M24 43l17-9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="20" r="6" fill="#89b4ff"/><circle cx="18" cy="44" r="6" fill="#89b4ff"/><circle cx="48" cy="32" r="7" fill="#ff7ad9"/></svg>
+    </div>
+    <div class="brand-text">
+      <h1 data-i18n="title">ریخت</h1>
+      <p data-i18n="tagline">آزمایشگاه هم‌ریختی و قضیهٔ اول یکریختی</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <a class="chip-btn" href="../" data-i18n="backLink">کموتاتور</a>
+    <button class="chip-btn" id="btn-help" type="button"><span data-i18n="help">راهنما</span></button>
+    <button class="chip-btn" id="btn-sound" type="button" aria-pressed="true" data-i18n-title="sound" title="صدا">
+      <svg class="ic-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>
+      <svg class="ic-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+    </button>
+    <button class="chip-btn lang" id="btn-lang" type="button" aria-label="Switch language">EN</button>
+  </div>
+</header>
+
+<main class="lab">
+  <nav class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-view="build" data-i18n="tabBuild">بساز</button>
+    <button class="tab" role="tab" data-view="challenge" data-i18n="tabChallenge">یکریخت یا نه؟</button>
+    <button class="tab" role="tab" data-view="tour" data-i18n="tabTour">گشت راهنما</button>
+  </nav>
+
+  <!-- ============================ BUILD ============================ -->
+  <section class="view active" id="view-build">
+    <div class="card narr" id="narr" hidden>
+      <div class="card-head"><h3 id="narr-title"></h3><span class="badge" id="narr-step"></span></div>
+      <p id="narr-text"></p>
+      <div class="row">
+        <button class="btn small" id="narr-prev" type="button" data-i18n="prev">قبلی</button>
+        <button class="btn small accent" id="narr-next" type="button" data-i18n="next">بعدی</button>
+        <button class="btn small ghost" id="narr-close" type="button" data-i18n="closeTour">پایان گشت</button>
+      </div>
+    </div>
+
+    <div class="pickers-bar" dir="ltr">
+      <label class="pick"><span class="m">G</span><select id="sel-g"></select></label>
+      <span class="phi-arrow"><span class="m">φ</span><svg viewBox="0 0 60 16" width="60" height="16"><path d="M2 8h52M46 2l8 6-8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <label class="pick"><span class="m">H</span><select id="sel-h"></select></label>
+    </div>
+    <div class="row center">
+      <button class="btn small" id="btn-random" type="button" data-i18n="randomHom">یک هم‌ریختی تصادفی</button>
+      <button class="btn small ghost" id="btn-clear" type="button" data-i18n="clear">پاک کردن</button>
+      <button class="btn small ghost" id="btn-share" type="button" data-i18n="share">اشتراک‌گذاری</button>
+    </div>
+    <p class="guide" id="guide" role="status" aria-live="polite"></p>
+
+    <div class="stage2">
+      <div class="field" id="field-g">
+        <div class="field-head" dir="ltr"><span class="m big" id="g-label">G</span><span class="badge" id="g-meta"></span></div>
+        <div class="chips-el" id="g-chips" dir="ltr"></div>
+      </div>
+      <div class="field" id="field-h">
+        <div class="field-head" dir="ltr"><span class="m big" id="h-label">H</span><span class="badge" id="h-meta"></span></div>
+        <div class="chips-el" id="h-chips" dir="ltr"></div>
+      </div>
+    </div>
+
+    <div class="card verdict" id="verdict">
+      <div class="verdict-main" id="verdict-main"></div>
+      <div class="theorem" id="theorem" dir="ltr" hidden></div>
+      <div class="row center">
+        <button class="btn accent" id="btn-collapse" type="button" hidden></button>
+      </div>
+    </div>
+
+    <div class="lower">
+      <div class="card">
+        <div class="card-head"><h3 data-i18n="cayleyTitle">جدول کیلی G</h3><span class="small muted" id="cayley-note"></span></div>
+        <div class="cayley-wrap" dir="ltr"><table class="cayley" id="cayley"></table></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3 data-i18n="allTitle">همهٔ هم‌ریختی‌های G → H</h3><span class="badge" id="all-count"></span></div>
+        <div class="hom-list" id="hom-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== CHALLENGE ========================== -->
+  <section class="view" id="view-challenge">
+    <div class="card">
+      <div class="card-head">
+        <h3 data-i18n="chTitle">این دو جدول یک گروه‌اند؟</h3>
+        <span class="row"><span class="badge star" id="ch-score"></span><span class="badge ok" id="ch-streak"></span></span>
+      </div>
+      <p class="small muted" data-i18n="chDesc">نام عضوها پنهان و ترتیب‌شان درهم است. تصمیم بگیرید آیا دو جدول، جدول کیلی دو گروه یکریخت‌اند یا نه؛ سپس برای ادعایتان دلیل بیاورید.</p>
+      <div class="row">
+        <label class="range-label"><span data-i18n="level">سطح</span>
+          <select id="ch-level"><option value="1">۴ و ۶</option><option value="2" selected>۸</option><option value="3">۹ تا ۱۲</option></select>
+        </label>
+        <button class="btn small" id="ch-new" type="button" data-i18n="newRound">دور تازه</button>
+        <button class="btn small ghost" id="ch-daily" type="button" data-i18n="daily">چالش امروز</button>
+      </div>
+    </div>
+    <div class="tables2" dir="ltr">
+      <div class="card"><div class="cayley-wrap"><table class="cayley" id="ch-a"></table></div></div>
+      <div class="card"><div class="cayley-wrap"><table class="cayley" id="ch-b"></table></div></div>
+    </div>
+    <div class="card" id="ch-panel"></div>
+  </section>
+
+  <!-- ============================ TOUR ============================ -->
+  <section class="view" id="view-tour">
+    <div class="card"><h3 data-i18n="tourTitle">شش صحنه دربارهٔ هم‌ریختی</h3><p class="small muted" data-i18n="tourDesc">هر صحنه یک هم‌ریختی آماده را روی صفحه می‌آورد و نکته‌اش را توضیح می‌دهد.</p></div>
+    <div class="tour-list" id="tour-list"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span data-i18n="credit">دنبالهٔ بازی «کموتاتور» · برای درس جبر مجرد</span>
+  <span><a href="https://github.com/soyapo/kommutator" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
+
+<div class="modal" id="modal-help" hidden>
+  <div class="modal-card wide">
+    <button class="modal-x" type="button" data-close aria-label="close">×</button>
+    <h2 data-i18n="helpTitle">این آزمایشگاه چیست؟</h2>
+    <div class="help-body" id="help-body"></div>
+    <div class="row center"><button class="btn accent" type="button" data-close data-i18n="gotIt">فهمیدم</button></div>
+  </div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

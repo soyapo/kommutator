@@ -269,3 +269,5 @@ button, select, input[type="range"], .tab, .pz { touch-action: manipulation; }
   .btn.accent:hover { box-shadow: 0 10px 30px rgba(137,180,255,0.25); }
   .pz:hover { background: rgba(255,255,255,0.09); transform: translateY(-1px); }
 }
+
+a.chip-btn { text-decoration: none; }

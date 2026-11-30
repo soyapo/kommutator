@@ -246,7 +246,7 @@ function goalDistance(board, goal) {
    --------------------------------------------------------------------------*/
 const I18N = {
   fa: {
-    title: 'کموتاتور', tagline: 'یادگیری جبر مجرد از طریق تعامل', help: 'راهنما', sound: 'صدا',
+    morphLink: 'ریخت: آزمایشگاه هم‌ریختی', title: 'کموتاتور', tagline: 'یادگیری جبر مجرد از طریق تعامل', help: 'راهنما', sound: 'صدا',
     currentGoal: 'هدف فعلی', moves: 'حرکت‌ها', par: 'کمینهٔ ممکن', misplaced: 'مهره‌های نابجا',
     word: 'کلمهٔ حرکت‌ها', wordHint: '(عامل سمت راست زودتر اجرا می‌شود)', order: 'ترتیب اجرا', noMoves: 'هنوز حرکتی انجام نشده',
     boardTip: 'برای حرکت، فلش‌ها را بزنید یا روی صفحه انگشت بکشید.',
@@ -313,7 +313,7 @@ const I18N = {
       </ul>`,
   },
   en: {
-    title: 'Kommutator', tagline: 'Learning abstract algebra by touch', help: 'Help', sound: 'Sound',
+    morphLink: 'Morphism Lab', title: 'Kommutator', tagline: 'Learning abstract algebra by touch', help: 'Help', sound: 'Sound',
     currentGoal: 'Current goal', moves: 'Moves', par: 'Optimal', misplaced: 'Misplaced tiles',
     word: 'Word of moves', wordHint: '(rightmost factor is applied first)', order: 'Execution order', noMoves: 'No moves yet',
     boardTip: 'Tap the arrows or swipe on the board to move.',
