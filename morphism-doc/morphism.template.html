@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بازی «ریخت»: یادگیری هم‌ریختی از طریق تعامل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 22mm 21mm 22mm 21mm; @bottom-center { content: counter(page); font-family: Vazirmatn, sans-serif; font-size: 10pt; color: #444; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: Vazirmatn, "Geeza Pro", Tahoma, sans-serif; font-size: 11.2pt; line-height: 2.05; color: #111; }
+  h1 { font-size: 21pt; font-weight: 500; text-align: center; margin: 26pt 0 0; line-height: 1.6; }
+  .sub { text-align: center; font-size: 13.5pt; margin: 0; }
+  .author { text-align: center; font-size: 12pt; margin: 14pt 0 22pt; }
+  h2 { font-size: 15pt; font-weight: 800; margin: 20pt 0 6pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; font-weight: 800; margin: 14pt 0 4pt; break-after: avoid; }
+  h2 .n, h3 .n { display: inline-block; min-width: 22pt; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  ul { margin: 0 0 7pt; padding-right: 22pt; } li { margin-bottom: 2pt; }
+  .m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Times New Roman", "STIX Two Text", serif; font-size: 1.1em; white-space: nowrap; }
+  .eq { direction: ltr; text-align: center; font-family: "Times New Roman", serif; font-size: 1.22em; margin: 3pt 0 8pt; }
+  /* table of contents */
+  .toc h2 { margin-top: 6pt; }
+  .toc a { display: flex; align-items: baseline; gap: 6pt; color: #1d3fd8; text-decoration: none; font-weight: 700; margin-top: 7pt; }
+  .toc a.s { font-weight: 400; margin: 0; padding-right: 22pt; }
+  .toc a .dots { flex: 1; border-bottom: 1.3pt dotted #333; transform: translateY(-3pt); }
+  .toc a.top .dots { border: 0; }
+  .toc a .pg { color: #111; font-weight: 700; }
+  /* figures */
+  figure { margin: 10pt 0 12pt; break-inside: avoid; }
+  figcaption { text-align: center; font-size: 10.3pt; margin-top: 6pt; }
+  .two { display: flex; direction: ltr; justify-content: center; align-items: center; gap: 10pt; }
+  .two.tables { gap: 26pt; align-items: flex-start; }
+  .arrow { font-family: "Times New Roman", serif; font-size: 13pt; text-align: center; line-height: 1.1; color: #333; }
+  .field { border: 1pt solid #9aa3b5; border-radius: 8pt; padding: 5pt 8pt 8pt; flex: 1; max-width: 250pt; background: #fafbfd; }
+  .fl { direction: ltr; text-align: left; font-family: "Times New Roman", serif; font-size: 12pt; margin-bottom: 3pt; }
+  .two.tables .fl { font-family: Vazirmatn, sans-serif; font-size: 10.5pt; text-align: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4pt; justify-content: center; direction: ltr; }
+  .chip { --h: 220; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 30pt; padding: 1pt 5pt; border-radius: 6pt; border: 0.9pt solid hsl(var(--h) 45% 45%); background: hsl(var(--h) 75% 88%); font-family: "Times New Roman", serif; line-height: 1.25; }
+  .chip:not([style*="--h"]) { background: #eef0f5; border-color: #8a93a6; }
+  .chip b { font-weight: 400; font-size: 11pt; } .chip i { font-style: normal; font-size: 8pt; color: #333; }
+  .chip.gen { border-width: 2pt; border-color: #1d3fd8; }
+  .chip.ker { box-shadow: 0 0 0 1.6pt #111; }
+  .chip.dim { background: #f3f3f3; border-color: #c5c5c5; color: #9a9a9a; }
+  .cosets { display: flex; direction: ltr; flex-wrap: wrap; gap: 6pt; justify-content: center; margin-top: 8pt; }
+  .coset { border: 1pt solid hsl(var(--h) 45% 45%); background: hsl(var(--h) 75% 95%); border-radius: 8pt; padding: 4pt 6pt; text-align: center; }
+  .coset .cap { direction: ltr; font-family: "Times New Roman", serif; font-size: 10.5pt; line-height: 1.5; }
+  table.cay { border-collapse: separate; border-spacing: 1.2pt; margin: 0 auto; direction: ltr; font-family: "Times New Roman", serif; }
+  table.cay td, table.cay th { --h: 220; width: 19pt; height: 19pt; text-align: center; font-size: 9.5pt; font-weight: 400; padding: 0; line-height: 1; border-radius: 2.5pt; background: hsl(var(--h) 75% 88%); }
+  table.cay th { background: hsl(var(--h) 55% 72%); }
+  table.cay th.corner { background: none; color: #555; }
+  table.cay .sr { border-right: 3.5pt solid #fff; } table.cay tr.sb td, table.cay tr.sb th { border-bottom: 3.5pt solid #fff; }
+  table.ans { border-collapse: collapse; margin: 6pt auto 10pt; font-size: 10.3pt; }
+  table.ans th, table.ans td { border: 0.8pt solid #9aa3b5; padding: 2pt 8pt; text-align: center; }
+  table.ans th { background: #eef1f8; font-weight: 700; }
+  table.ans td.m { display: table-cell; font-size: 11pt; } table.ans th { font-family: "Times New Roman", serif; font-weight: 400; font-size: 11pt; }
+  .label { font-weight: 800; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>بازی «ریخت»</h1>
+<p class="sub">یادگیری هم‌ریختی و قضیهٔ اول یکریختی از طریق تعامل</p>
+<p class="author">…………………………</p>
+
+<div class="toc">
+  <h2>فهرست مطالب</h2>
+  <a class="top" href="#s1"><span>۱&nbsp;&nbsp; خلاصه اجرایی</span><span class="dots"></span><span class="pg">۱</span></a>
+  <a class="top" href="#s2"><span>۲&nbsp;&nbsp; مقدمه و مسئله</span><span class="dots"></span><span class="pg">۲</span></a>
+  <a class="top" href="#s3"><span>۳&nbsp;&nbsp; معرفی بازی «ریخت»</span><span class="dots"></span><span class="pg">۲</span></a>
+  <a class="s" href="#s31"><span>۱.۳&nbsp;&nbsp; صفحه و شروع بازی</span><span class="dots"></span><span class="pg">۲</span></a>
+  <a class="s" href="#s32"><span>۲.۳&nbsp;&nbsp; ساختن نگاشت از روی مولدها</span><span class="dots"></span><span class="pg">۳</span></a>
+  <a class="s" href="#s33"><span>۳.۳&nbsp;&nbsp; هسته، هم‌مجموعه‌ها و فروریزش</span><span class="dots"></span><span class="pg">۳</span></a>
+  <a class="s" href="#s34"><span>۴.۳&nbsp;&nbsp; حالت‌ها و امتیازدهی</span><span class="dots"></span><span class="pg">۴</span></a>
+  <a class="top" href="#s4"><span>۴&nbsp;&nbsp; مبانی نظری و تحلیل ریاضی</span><span class="dots"></span><span class="pg">۵</span></a>
+  <a class="top" href="#s5"><span>۵&nbsp;&nbsp; برنامه اجرا و کاربردها</span><span class="dots"></span><span class="pg">۶</span></a>
+  <a class="top" href="#s6"><span>۶&nbsp;&nbsp; چالش‌ها و معماهای بازی</span><span class="dots"></span><span class="pg">۷</span></a>
+</div>
+
+<h2 id="s1"><span class="n">۱</span> خلاصه اجرایی</h2>
+<p>«ریخت» یک آزمایشگاه تعاملی برای دو گروه متناهی کوچک است که بازیکن را با ایده‌های اصلی هم‌ریختی گروه‌ها از راه ساختنِ واقعی نگاشت‌ها آشنا می‌کند. در این بازی، بازیکن تصویر مولدهای گروه <span class="m">G</span> را در گروه <span class="m">H</span> برمی‌گزیند؛ برنامه نگاشت را به همهٔ اعضا گسترش می‌دهد، شرط هم‌ریختی را روی همهٔ جفت‌ها می‌آزماید و در صورت درستی، هسته، هم‌مجموعه‌های آن و تصویر را با رنگ نشان می‌دهد. ارزش اصلی طرح در پیوند دادن تجربهٔ دیداری با مفاهیمی مانند هم‌ریختی، هسته، تصویر، زیرگروه نرمال، هم‌مجموعه، گروه خارج‌قسمتی و یکریختی است؛ و نقطهٔ اوج آن «فروریزش» هم‌مجموعه‌هاست که قضیهٔ اول یکریختی را روی صفحه نمایش می‌دهد. این بازی دنبالهٔ «کموتاتور» است، به‌صورت نرم‌افزاری (وب، فارسی و انگلیسی) اجرا شده و برای بخش هم‌ریختی‌ها در دوره‌های مقدماتی جبر مجرد مناسب است.</p>
+
+<h2 id="s2"><span class="n">۲</span> مقدمه و مسئله</h2>
+<p>پس از آشنایی با گروه و زیرگروه، دشوارترین گام برای دانشجو معمولاً هم‌ریختی است: تعریف <span class="m">φ(ab) = φ(a)φ(b)</span> کوتاه است، اما پیامدهای آن ــ اینکه هسته همیشه نرمال است، اینکه اعضای هم‌تصویر دقیقاً یک هم‌مجموعهٔ هسته را می‌سازند، و اینکه <span class="m">G/ker φ</span> با تصویر یکریخت است ــ تا وقتی روی یک نمونهٔ مشخص دیده نشود، انتزاعی می‌ماند. دانشجو اغلب نمی‌داند چرا «بیشترِ» نگاشت‌ها هم‌ریختی نیستند و چرا تصویر مولدها همه‌چیز را تعیین می‌کند.</p>
+<p>«ریخت» برای پاسخ به همین مسئله طراحی شده است. گروه‌های کوچک (از مرتبهٔ حداکثر ۲۴) اجازه می‌دهند همهٔ اعضا هم‌زمان روی صفحه دیده شوند و هر انتخاب بازیکن بی‌درنگ آزموده شود؛ با این حال تعداد نگاشت‌های ممکن آن‌قدر هست که کشف الگو و آزمون فرضیه را ضروری کند. در کموتاتور بازیکن درون <b>یک</b> گروه حرکت می‌کرد؛ در اینجا رابطهٔ <b>دو</b> گروه موضوع بازی است.</p>
+
+<h2 id="s3"><span class="n">۳</span> معرفی بازی «ریخت»</h2>
+<h3 id="s31"><span class="n">۱.۳</span> صفحه و شروع بازی</h3>
+<p>صفحه از دو میدان تشکیل می‌شود: اعضای گروه مبدأ <span class="m">G</span> در سمت چپ و اعضای گروه مقصد <span class="m">H</span> در سمت راست. بازیکن هر دو گروه را از فهرستی شامل <span class="m">Zₙ</span>، حاصل‌ضرب‌های آن‌ها، چهارگروه کلاین <span class="m">V₄</span>، گروه‌های دووجهی <span class="m">Dₙ</span>، <span class="m">S₃</span>، <span class="m">Q₈</span>، <span class="m">A₄</span> و <span class="m">S₄</span> انتخاب می‌کند. مولدهای <span class="m">G</span> با قاب آبی مشخص شده‌اند. در تمام شکل‌ها گروه‌های <span class="m">Zₙ</span> جمعی نوشته می‌شوند، در <span class="m">Dₙ</span> عضو <span class="m">r</span> دوران و <span class="m">s</span> بازتاب است، و در حاصل‌ضرب جایگشت‌ها عامل سمت راست زودتر اجرا می‌شود.</p>
+<figure>{{FIG_BOARD}}<figcaption>شکل ۱: صفحهٔ آغاز برای <span class="m">G = D₄</span> و <span class="m">H = V₄</span>؛ مولدهای <span class="m">r</span> و <span class="m">s</span> قاب آبی دارند.</figcaption></figure>
+<p>تنها یک نوع حرکت وجود دارد:</p>
+<ul><li>انتخاب یک مولد از <span class="m">G</span> و سپس یک عضو از <span class="m">H</span> به‌عنوان تصویر آن.</li></ul>
+
+<h3 id="s32"><span class="n">۲.۳</span> ساختن نگاشت از روی مولدها</h3>
+<p>چون هر عضو <span class="m">G</span> حاصل‌ضربی از مولدهاست، با تعیین تصویر مولدها حداکثر یک هم‌ریختی به دست می‌آید. برنامه نگاشت را در امتداد کلمه‌های مولدها گسترش می‌دهد و زیر هر عضو، تصویرش را می‌نویسد. در مثال زیر، <span class="m">(1 2 3) ↦ 0</span> و <span class="m">(1 2) ↦ 1</span> «نگاشت علامت» را می‌سازد.</p>
+<figure>{{FIG_SIGN}}<figcaption>شکل ۲: نگاشت علامت <span class="m">S₃ → Z₂</span>. اعضای هم‌رنگ تصویر یکسان دارند و اعضای هسته قاب سیاه گرفته‌اند.</figcaption></figure>
+<p>هر انتخابی هم‌ریختی نمی‌سازد. اگر هر دو مولد به <span class="m">1</span> فرستاده شوند، برنامه یک جفت ناقض نشان می‌دهد:</p>
+<p class="eq">{{BAD_LHS}} &nbsp;&nbsp; ≠ &nbsp;&nbsp; {{BAD_RHS}}</p>
+<p>این بازخورد فوری به بازیکن می‌آموزد که مرتبهٔ تصویر هر مولد باید مرتبهٔ خود آن را بشمارد و رابطه‌های میان مولدها باید در مقصد نیز برقرار بمانند.</p>
+
+<h3 id="s33"><span class="n">۳.۳</span> هسته، هم‌مجموعه‌ها و فروریزش</h3>
+<p>وقتی نگاشت هم‌ریختی باشد، سه چیز هم‌زمان دیده می‌شود: اعضایی که به همانی می‌روند (هسته)، دسته‌بندی <span class="m">G</span> به رنگ‌ها بر اساس تصویر، و بخشی از <span class="m">H</span> که واقعاً پوشیده شده است (تصویر). این مثال مستقل از شکل قبل است و کاهش به پیمانهٔ ۴ را نشان می‌دهد.</p>
+<figure>{{FIG_RED}}{{FIG_RED_COSETS}}<figcaption>شکل ۳: هم‌ریختی <span class="m">Z₁₂ → Z₄</span> با <span class="m">1 ↦ 1</span>؛ بالا: پیش از فروریزش، پایین: پس از فروریزش. هر جعبه یک هم‌مجموعهٔ هستهٔ <span class="m">K = {0, 4, 8}</span> و یک عضو <span class="m">G/K</span> است.</figcaption></figure>
+<p>با زدن دکمهٔ «فروریزش»، اعضای هر رنگ در یک جعبه جمع می‌شوند و هر جعبه روی یک عضو تصویر می‌نشیند. جدول کیلی <span class="m">G</span> نیز بر اساس همین جعبه‌ها مرتب می‌شود و بلوک‌های هم‌رنگ آن، جدول کیلی گروه خارج‌قسمتی را آشکار می‌کنند:</p>
+<p class="eq">Z₁₂ / Z₃ ≅ Z₄ &nbsp;&nbsp;&nbsp; (|G| = |ker φ| · |im φ| : 12 = 3 · 4)</p>
+<figure>{{FIG_RED_CAYLEY}}<figcaption>شکل ۴: جدول کیلی <span class="m">Z₁₂</span>، مرتب‌شده بر اساس هم‌مجموعه‌های هسته. بلوک‌های ۳×۳ هم‌رنگ، جدول <span class="m">Z₄</span> را می‌سازند.</figcaption></figure>
+
+<h3 id="s34"><span class="n">۴.۳</span> حالت‌ها و امتیازدهی</h3>
+<p>در حالت «بساز»، بازیکن آزادانه نگاشت می‌سازد و فهرست همهٔ هم‌ریختی‌های <span class="m">G → H</span> را با اندازهٔ هسته و نوع هرکدام (بدیهی، یک‌به‌یک، پوشا، یکریختی) می‌بیند. در حالت «گشت راهنما»، شش صحنهٔ آماده نکته‌های کلاسیک را مرور می‌کنند؛ مانند نگاشت علامت، نشاندن <span class="m">Z₃</span> در <span class="m">S₃</span>، و اینکه چرا <span class="m">Z₆</span> روی <span class="m">S₃</span> پوشا نمی‌شود. در حالت «یکریخت یا نه؟»، دو جدول کیلی با نام‌های پنهان و ترتیب درهم نمایش داده می‌شود و بازیکن باید دربارهٔ یکریختی آن‌ها تصمیم بگیرد.</p>
+<p>امتیازدهی بر پایهٔ استدلال است، نه حدس: یک امتیاز برای حکم درست و یک امتیاز برای دلیل. اگر دو گروه یکریخت باشند، دلیل یعنی ساختن یک یکریختی با فرستادن مولدها؛ اگر نباشند، یعنی یافتن ناوردایی که در دو گروه فرق دارد (آبلی بودن، تعداد اعضای مرتبهٔ ۲، بزرگ‌ترین مرتبهٔ عضو یا اندازهٔ مرکز). این قاعده زبان بازی را مستقیماً به زبان اثبات پیوند می‌دهد.</p>
+
+<h2 id="s4"><span class="n">۴</span> مبانی نظری و تحلیل ریاضی</h2>
+<p>اگر <span class="m">G</span> و <span class="m">H</span> دو گروه باشند، هم‌ریختی نگاشتی <span class="m">φ: G → H</span> است که برای هر <span class="m">a, b ∈ G</span> داشته باشیم <span class="m">φ(ab) = φ(a)φ(b)</span>. هسته و تصویر آن چنین تعریف می‌شوند:</p>
+<p class="eq">ker φ = { g ∈ G : φ(g) = e } , &nbsp;&nbsp;&nbsp; im φ = { φ(g) : g ∈ G }</p>
+<p>هسته زیرگروهی نرمال از <span class="m">G</span> و تصویر زیرگروهی از <span class="m">H</span> است. دو عضو <span class="m">a</span> و <span class="m">b</span> تصویر یکسان دارند اگر و تنها اگر <span class="m">a⁻¹b ∈ ker φ</span>؛ یعنی رنگ‌های صفحه دقیقاً هم‌مجموعه‌های هسته‌اند. مفهوم محوری طرح قضیهٔ اول یکریختی است:</p>
+<p class="eq">G / ker φ ≅ im φ</p>
+<p>بنابراین <span class="m">|G| = |ker φ| · |im φ|</span>، هم‌ریختی یک‌به‌یک است اگر و تنها اگر هسته بدیهی باشد، و «فروریزش» چیزی جز نگاشت طبیعی <span class="m">G → G/ker φ</span> نیست. برای مثال، با <span class="m">r ↦ a</span> و <span class="m">s ↦ b</span> هستهٔ نگاشت <span class="m">D₄ → V₄</span> برابر <span class="m">{e, r²}</span>، یعنی مرکز <span class="m">D₄</span> است و نتیجه می‌شود <span class="m">D₄/Z(D₄) ≅ V₄</span>: گروهی ناآبلی با خارج‌قسمتی آبلی.</p>
+<figure>{{FIG_D4}}<div style="height:8pt"></div>{{FIG_D4_CAYLEY}}<figcaption>شکل ۵: هم‌ریختی <span class="m">D₄ → V₄</span> و جدول کیلی <span class="m">D₄</span> مرتب‌شده بر اساس هم‌مجموعه‌های <span class="m">{e, r²}</span>؛ بلوک‌های ۲×۲ جدول <span class="m">V₄</span> را می‌سازند.</figcaption></figure>
+<p>از دید آموزشی، بازی چند مفهوم را در یک محیط واحد جمع می‌کند: مولدها تصویر کل نگاشت را تعیین می‌کنند؛ شرط هم‌ریختی محدودیتی واقعی است و جفت ناقض آن را ملموس می‌کند؛ هسته اندازهٔ «اطلاعات ازدست‌رفته» است؛ و ناورداها ابزار اثبات نایکریختی‌اند. تحلیل دقیق‌تر با شمارش هم‌ریختی‌ها انجام می‌شود؛ برای نمونه تعداد هم‌ریختی‌های <span class="m">Zₘ → Zₙ</span> برابر <span class="m">gcd(m, n)</span> است. در نرم‌افزار هیچ جدولی دستی وارد نشده است: هر گروه از قاعدهٔ خود ساخته می‌شود و اصول گروه، شمارش‌های شناخته‌شده (مانند <span class="m">|Aut(Q₈)| = 24</span>) و خودِ قضیهٔ اول یکریختی روی همهٔ هم‌ریختی‌های میان گروه‌های نمونه به‌طور خودکار آزموده می‌شوند.</p>
+
+<h2 id="s5"><span class="n">۵</span> برنامه اجرا و کاربردها</h2>
+<p>نسخهٔ نرم‌افزاری به‌صورت یک صفحهٔ وب ایستا ساخته شده و روی رایانه و تلفن همراه اجرا می‌شود: <span class="m">soyapo.github.io/kommutator/morphism</span>. هر وضعیت صفحه یک نشانی قابل‌اشتراک دارد تا مدرس بتواند نمونه‌ای مشخص را برای کلاس بفرستد یا روی پرده نمایش دهد. اجرای آزمایشی در سه مرحله پیشنهاد می‌شود: نخست، ساختن چند نگاشت ساده و مشاهدهٔ شکست و موفقیت شرط هم‌ریختی؛ دوم، پیش‌بینی هسته و تصویر پیش از دیدن رنگ‌ها و سپس فروریزش؛ و سوم، چالش «یکریخت یا نه؟» همراه با نوشتن دلیل.</p>
+<p>نسخهٔ رومیزی نیز ممکن است: دو دسته کارت برای اعضای دو گروه، مهره‌های رنگی برای علامت‌گذاری تصویرها و برگهٔ ثبت نگاشت. ارزیابی آموزشی با مقایسهٔ توانایی گروه آزمایشی و گروه کنترل در یافتن هستهٔ یک هم‌ریختی، تشخیص یکریختی دو گروه کوچک و بیان قضیهٔ اول یکریختی با یک مثال انجام می‌شود. خروجی مورد انتظار، نمونه‌ای کم‌هزینه و قابل‌گسترش (به خودریختی‌ها، قضیه‌های دوم و سوم یکریختی و عمل گروه) برای آموزش شهودی جبر مجرد است.</p>
+
+<h2 id="s6" class="pb"><span class="n">۶</span> چالش‌ها و معماهای بازی</h2>
+<p>در هر دو معما، قراردادهای بخش ۳ برقرار است: گروه‌های <span class="m">Zₙ</span> جمعی‌اند و در حاصل‌ضرب جایگشت‌ها عامل سمت راست زودتر اجرا می‌شود.</p>
+
+<h3><span class="n">۱.۶</span> معمای اول: همهٔ راه‌های <span class="m">Z₁₂</span> به <span class="m">Z₈</span> ــ با پاسخ</h3>
+<p><span class="label">پرسش:</span> چند هم‌ریختی <span class="m">φ: Z₁₂ → Z₈</span> وجود دارد؟ برای هرکدام هسته، تصویر و گروه خارج‌قسمتی را بنویسید و توضیح دهید چرا <span class="m">1 ↦ 1</span> هم‌ریختی نمی‌سازد.</p>
+<p><span class="label">پاسخ تشریحی.</span> چون <span class="m">1</span> مولد <span class="m">Z₁₂</span> است، هم‌ریختی با <span class="m">c = φ(1)</span> تعیین می‌شود و <span class="m">φ(k) = kc</span>. از <span class="m">12 · 1 = 0</span> در <span class="m">Z₁₂</span> باید <span class="m">12c = 0</span> در <span class="m">Z₈</span> برقرار باشد؛ یعنی <span class="m">4c ≡ 0 (mod 8)</span> و در نتیجه <span class="m">c</span> زوج است. پس دقیقاً {{P1_COUNT}} هم‌ریختی داریم که برابر <span class="m">gcd(12, 8)</span> است:</p>
+<table class="ans" dir="ltr"><tr><th>φ</th><th>ker φ</th><th>im φ</th><th>|G| = |ker| · |im|</th><th>G / ker φ ≅ im φ</th></tr>{{P1_ROWS}}</table>
+<figure>{{P1_FIG}}<figcaption>شکل ۶: حل معمای اول برای <span class="m">1 ↦ 2</span>؛ سه عضو هسته و چهار هم‌مجموعهٔ آن.</figcaption></figure>
+<p><span class="label">چرا <span class="m">1 ↦ 1</span> ممکن نیست؟</span> در آن صورت <span class="m">φ(12) = 12 · 1 = 4</span> در <span class="m">Z₈</span>، در حالی که <span class="m">12 = 0</span> در <span class="m">Z₁₂</span> و باید <span class="m">φ(0) = 0</span> باشد. به بیان دیگر مرتبهٔ تصویر (یعنی ۸) مرتبهٔ مولد (یعنی ۱۲) را نمی‌شمارد. همچنین هیچ‌یک از این هم‌ریختی‌ها پوشا نیست، زیرا اندازهٔ تصویر باید هم ۱۲ و هم ۸ را بشمارد و بنابراین حداکثر ۴ است.</p>
+
+<h3><span class="n">۲.۶</span> معمای دوم: از <span class="m">S₄</span> روی <span class="m">S₃</span> ــ بدون پاسخ</h3>
+<p>این بار صفحه در وضعیت زیر قرار دارد:</p>
+<figure>{{P2_BOARD}}<figcaption>شکل ۷: وضعیت آغاز معمای دوم؛ مولدهای <span class="m">S₄</span> عبارت‌اند از <span class="m">(1 2 3 4)</span> و <span class="m">(1 2)</span>.</figcaption></figure>
+<p><span class="label">مأموریت:</span> یک هم‌ریختی <b>پوشا</b> از <span class="m">S₄</span> به <span class="m">S₃</span> بسازید.</p>
+<ul>
+  <li>تصویر دو مولد را بنویسید و نشان دهید رابطه‌های میان آن‌ها در <span class="m">S₃</span> برقرار می‌ماند.</li>
+  <li>هسته را عضوبه‌عضو مشخص کنید و بگویید با کدام گروه آشنا یکریخت است.</li>
+  <li>هم‌مجموعه‌های هسته را رسم کنید و مشخص کنید هرکدام به کدام عضو <span class="m">S₃</span> می‌رود.</li>
+  <li>نتیجه را به‌صورت یک یکریختی <span class="m">S₄ / K ≅ S₃</span> بنویسید و درستی <span class="m">|G| = |ker φ| · |im φ|</span> را بیازمایید.</li>
+</ul>
+<p><span class="label">پرسش تکمیلی:</span> دو جدول کیلی زیر به دو گروه مرتبهٔ ۸ با نام‌های پنهان تعلق دارند. آیا این دو گروه یکریخت‌اند؟ برای پاسخ خود استدلال بیاورید.</p>
+<figure>{{P2_TABLES}}<figcaption>شکل ۸: دو جدول کیلی ناشناس از مرتبهٔ ۸.</figcaption></figure>
+
+</body>
+</html>

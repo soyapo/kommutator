@@ -108,6 +108,7 @@ kommutator/
 │   ├── solution.template.html
 │   ├── build.py          generates every board figure from a verified simulation
 │   └── render.sh         builds solution.html and prints the PDF
+├── morphism-doc/         Persian write-up of Morphism Lab (morphism.pdf, build.js, render.sh)
 ├── assets/screenshot.jpg
 └── .github/workflows/pages.yml
 ```
